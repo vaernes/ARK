@@ -524,7 +524,8 @@ class TestVersionAndLicense(unittest.TestCase):
         self.assertRegex(version, r"^\d{4}\.(0[1-9]|1[0-2])\.\d+(-[0-9A-Za-z.-]+)?$")
 
         readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"**Version:** `{version}`", readme)
+        version_badge = f"[![Version: {version}](https://img.shields.io/badge/version-{version}-blue)](CHANGELOG.md)"
+        self.assertIn(version_badge, readme)
 
         dockerfile = (REPO_ROOT / "admin" / "Dockerfile").read_text(encoding="utf-8")
         self.assertIn(f"ARG ARK_VERSION={version}", dockerfile)
@@ -587,7 +588,10 @@ class TestVersionAndLicense(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual((tmp_root / "VERSION").read_text(encoding="utf-8").strip(), "2027.03.1")
-            self.assertIn("**Version:** `2027.03.1`", (tmp_root / "README.md").read_text(encoding="utf-8"))
+            self.assertIn(
+                "[![Version: 2027.03.1](https://img.shields.io/badge/version-2027.03.1-blue)](CHANGELOG.md)",
+                (tmp_root / "README.md").read_text(encoding="utf-8"),
+            )
             self.assertIn("## [2027.03.1]", (tmp_root / "CHANGELOG.md").read_text(encoding="utf-8"))
             self.assertIn("v2027.03.1...HEAD", (tmp_root / "CHANGELOG.md").read_text(encoding="utf-8"))
             self.assertIn('DEFAULT_VERSION = "2027.03.1"', (tmp_root / "admin/version.py").read_text(encoding="utf-8"))
@@ -609,7 +613,10 @@ class TestVersionAndLicense(unittest.TestCase):
             )
             self.assertEqual(proc_auto.returncode, 0, proc_auto.stderr)
             self.assertEqual((tmp_root / "VERSION").read_text(encoding="utf-8").strip(), "2027.03.2")
-            self.assertIn("**Version:** `2027.03.2`", (tmp_root / "README.md").read_text(encoding="utf-8"))
+            self.assertIn(
+                "[![Version: 2027.03.2](https://img.shields.io/badge/version-2027.03.2-blue)](CHANGELOG.md)",
+                (tmp_root / "README.md").read_text(encoding="utf-8"),
+            )
 
             changelog_path = tmp_root / "CHANGELOG.md"
             changelog_text = changelog_path.read_text(encoding="utf-8").replace(
@@ -626,7 +633,10 @@ class TestVersionAndLicense(unittest.TestCase):
             )
             self.assertEqual(proc_month.returncode, 0, proc_month.stderr)
             self.assertEqual((tmp_root / "VERSION").read_text(encoding="utf-8").strip(), "2027.04.0")
-            self.assertIn("**Version:** `2027.04.0`", (tmp_root / "README.md").read_text(encoding="utf-8"))
+            self.assertIn(
+                "[![Version: 2027.04.0](https://img.shields.io/badge/version-2027.04.0-blue)](CHANGELOG.md)",
+                (tmp_root / "README.md").read_text(encoding="utf-8"),
+            )
             updated_changelog = changelog_path.read_text(encoding="utf-8")
             self.assertIn("## [2027.04.0]", updated_changelog)
             self.assertIn("### Added\n- New connector option.", updated_changelog)

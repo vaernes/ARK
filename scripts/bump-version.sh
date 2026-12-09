@@ -141,7 +141,11 @@ def replace_exact(rel: str, pattern: str, repl: str) -> None:
     p.write_text(updated, encoding="utf-8")
 
 
-replace_exact("README.md", r'^(\*\*Version:\*\* )`[^`]+`', rf'\g<1>`{new_ver}`')
+replace_exact(
+    "README.md",
+    r'^\[!\[Version: [^\]]+\]\(https://img\.shields\.io/badge/version-[^)]+\)\]\(CHANGELOG\.md\)$',
+    rf'[![Version: {new_ver}](https://img.shields.io/badge/version-{new_ver}-blue)](CHANGELOG.md)',
+)
 replace_exact("admin/version.py", r'^DEFAULT_VERSION = ".*"$', f'DEFAULT_VERSION = "{new_ver}"')
 replace_exact("admin/Dockerfile", r'^ARG ARK_VERSION=.*$', f'ARG ARK_VERSION={new_ver}')
 replace_exact("llm-admin/Dockerfile", r'^ARG ARK_VERSION=.*$', f'ARG ARK_VERSION={new_ver}')

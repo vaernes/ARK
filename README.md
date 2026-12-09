@@ -4,7 +4,14 @@
 
 # ARK (Air-gapped Retrieval & Knowledge)
 
-**Version:** `2026.11.1` · **License:** [Apache-2.0](LICENSE) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Security:** [SECURITY.md](SECURITY.md)
+[![ARK CI](https://github.com/vaernes/ARK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaernes/ARK/actions/workflows/ci.yml)
+[![Version: 2026.11.1](https://img.shields.io/badge/version-2026.11.1-blue)](CHANGELOG.md)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Project status: Beta](https://img.shields.io/badge/project%20status-beta-orange)
+
+**License:** [Apache-2.0](LICENSE) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Security:** [SECURITY.md](SECURITY.md)
+
+**License recommendation:** Continue using [Apache-2.0](LICENSE), a permissive license with an express patent grant.
 
 **ARK** is a 100% open-source, self-hosted AI assistant and knowledge platform designed for **strictly air-gapped (offline)** organizations. It gives teams private LLM chat, document-grounded search (RAG), corporate Single Sign-On, and project-scoped APIs. Operators must enforce network isolation; public cloud providers require explicit connected-mode opt-in.
 
